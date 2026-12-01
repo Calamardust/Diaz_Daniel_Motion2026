@@ -17,6 +17,8 @@ public class PlayerController : MonoBehaviour
     float initialJumpVelocity;
     float gravity;
 
+    FacingDirection currentDirection;
+
     Vector3 currentVelocity;
 
     public enum FacingDirection
@@ -34,7 +36,7 @@ public class PlayerController : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         
         //The input from the player needs to be determined and then passed in the to the MovementUpdate which should
@@ -53,10 +55,10 @@ public class PlayerController : MonoBehaviour
         MovementUpdate(playerInput); //change to fixedUpdate 
     }
 
-    void FixedUpdate()
-    {
-        //This is where you would want to put any code that needs to be run in the physics update loop.
-    }
+    //void FixedUpdate()
+    //{
+    //    //This is where you would want to put any code that needs to be run in the physics update loop.
+    //}
 
     private void MovementUpdate(Vector2 playerInput)
     {
@@ -97,6 +99,16 @@ public class PlayerController : MonoBehaviour
 
     public FacingDirection GetFacingDirection()
     {
-        return FacingDirection.left;
+        if (Keyboard.current.aKey.isPressed)
+        {
+            currentDirection = FacingDirection.left;
+            return FacingDirection.left;
+        }
+        if (Keyboard.current.dKey.isPressed)
+        {
+            currentDirection = FacingDirection.right;
+            return FacingDirection.right;
+        }
+        return currentDirection;
     }
 }
