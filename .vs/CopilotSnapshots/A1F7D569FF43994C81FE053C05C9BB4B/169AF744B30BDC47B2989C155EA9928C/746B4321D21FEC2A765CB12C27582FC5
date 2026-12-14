@@ -1,0 +1,28 @@
+﻿using UnityEngine;
+using UnityEngine.UIElements;   
+
+public class Ball : MonoBehaviour
+{
+    public Transform playerPosition;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        transform.localScale = new Vector3(5, 5, 5);
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        Collider2D hit = Physics2D.OverlapCircle(transform.position, 0.7f);
+
+        if (hit != null && hit.CompareTag("Player"))
+        {
+            Vector2 direction = playerPosition.position - transform.position;
+            direction.Normalize();
+
+
+
+        }
+    }
+    
+}
